@@ -1,0 +1,273 @@
+@font-face {
+  font-family: "Gajraj"; /* Blockyish*/
+  src: url(../Fonts/GajrajOne-Regular.ttf);
+}
+@font-face {
+  font-family: "Stereotones"; /* SCI-FI LIKE TYPE FONT*/
+  src: url(Fonts/Stereotones.otf);
+}
+@font-face {
+  font-family: "Gajraj"; /* Blockyish*/
+  src: url(Fonts/GajrajOne-Regular.ttf);
+}
+@font-face {
+  font-family: "Nabla"; /*Golden Font */
+  src: url(Fonts/Nabla.ttf);
+}
+@font-face {
+  font-family: "Hinge"; /*Golden Font */
+  src: url(Fonts/Hinge.ttf);
+}
+
+/* ===========================
+   CUSTOM BOOTSTRAP THEMES
+   =========================== */
+
+/* 🌊 OCEAN THEME */
+[data-bs-theme="ocean"] {
+  --bs-body-bg: #134c6e;
+  --bs-body-bg-rgb: 3, 25, 38;
+
+  --bs-body-color: #e0f7ff;
+  --bs-body-color-rgb: 224, 247, 255;
+
+  --bs-primary: #00c3ff;
+  --bs-secondary: #0ea5e9;
+  --bs-success: #22c55e;
+  --bs-warning: #facc15;
+  --bs-danger: #ef4444;
+
+  --bs-link-color: #38bdf8;
+  --bs-link-hover-color: #7dd3fc;
+
+  --bs-border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 🌲 FOREST THEME */
+[data-bs-theme="forest"] {
+  --bs-body-bg: #0b1f17;
+  --bs-body-bg-rgb: 11, 31, 23;
+
+  --bs-body-color: #eafff5;
+  --bs-body-color-rgb: 234, 255, 245;
+
+  --bs-primary: #22c55e;
+  --bs-secondary: #16a34a;
+  --bs-success: #4ade80;
+  --bs-warning: #facc15;
+  --bs-danger: #dc2626;
+
+  --bs-link-color: #86efac;
+  --bs-link-hover-color: #bbf7d0;
+
+  --bs-border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 🤖 CYBER THEME */
+[data-bs-theme="cyber"] {
+  --bs-body-bg: #0a0014;
+  --bs-body-bg-rgb: 10, 0, 20;
+
+  --bs-body-color: #f8f8ff;
+  --bs-body-color-rgb: 248, 248, 255;
+
+  --bs-primary: #ff00ff;
+  --bs-secondary: #00ffff;
+  --bs-success: #39ff14;
+  --bs-warning: #ffe600;
+  --bs-danger: #ff3131;
+
+  --bs-link-color: #00ffff;
+  --bs-link-hover-color: #ff00ff;
+
+  --bs-border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 🌙 MIDNIGHT THEME */
+[data-bs-theme="midnight"] {
+  --bs-body-bg: #050814;
+  --bs-body-bg-rgb: 5, 8, 20;
+
+  --bs-body-color: #e2e8f0;
+  --bs-body-color-rgb: 226, 232, 240;
+
+  --bs-primary: #6366f1;
+  --bs-secondary: #334155;
+  --bs-success: #22c55e;
+  --bs-warning: #eab308;
+  --bs-danger: #ef4444;
+
+  --bs-link-color: #818cf8;
+  --bs-link-hover-color: #c7d2fe;
+
+  --bs-border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* 🌅 SUNSET THEME */
+[data-bs-theme="sunset"] {
+  --bs-body-bg: #2b0f0f;
+  --bs-body-bg-rgb: 43, 15, 15;
+
+  --bs-body-color: #fff7ed;
+  --bs-body-color-rgb: 255, 247, 237;
+
+  --bs-primary: #fb7185;
+  --bs-secondary: #f97316;
+  --bs-success: #22c55e;
+  --bs-warning: #facc15;
+  --bs-danger: #dc2626;
+
+  --bs-link-color: #fdba74;
+  --bs-link-hover-color: #ffedd5;
+
+  --bs-border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* 🎨 PASTEL THEME */
+[data-bs-theme="pastel"] {
+  --bs-body-bg: #fdf2f8;
+  --bs-body-bg-rgb: 253, 242, 248;
+
+  --bs-body-color: #3f3f46;
+  --bs-body-color-rgb: 63, 63, 70;
+
+  --bs-primary: #f472b6;
+  --bs-secondary: #a78bfa;
+  --bs-success: #4ade80;
+  --bs-warning: #facc15;
+  --bs-danger: #fb7185;
+
+  --bs-link-color: #a78bfa;
+  --bs-link-hover-color: #f472b6;
+
+  --bs-border-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  body {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+
+    background-image: url(../UniversalAssets/ConcertBackground1.png);
+    background-size: cover;
+
+    font-family: "Gajraj", sans-serif;
+    padding-top: 60px;
+  }
+  /*backdrop-filter: blur(2px); (WORKS BUT SLOWS DOWN SCROLLING SPEEDS + JITTERS? */
+}
+
+/*commonly used FRAMING Border around my website(for uniformity)*/
+/*.frames { PRE-BOOTSTRAP Frame
+  background-color: rgba(255, 222, 173, 0.9); Navajowhite 255,222,173) 
+  border: 4px solid blueviolet;
+  border-style: double groove;
+  border-radius: 30px;
+  color: purple;
+  margin: auto 50px;
+}
+*/
+.frames {
+  background-color: rgba(var(--bs-body-bg-rgb), 0.85);
+  border: 4px solid var(--bs-border-color);
+  border-radius: 30px;
+  color: var(--bs-body-color);
+  margin: auto 50px;
+}
+
+.tab {
+  background-color: blueviolet;
+  border-bottom: 1px solid #ccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  flex: 0 0 auto; /* Fixed height bar */
+}
+
+/*Use to put tabs&musictab in same "frame"- I want it to follow user even if they scroll*/
+.tabframes {
+  position: fixed; /* FIXED means menu stays on top when scrolling */
+  top: 0; /* stick to very top of window */
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: blueviolet;
+  display: flex;
+  flex-direction: row;
+}
+
+.tab button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  transition: 0.3s;
+  font-family: "Gajraj", sans-serif;
+}
+
+.tab button:hover {
+  background-color: #ddd;
+}
+
+.tab button.active {
+  background-color: #ccc;
+}
+
+/* Tab content (hidden by default) */
+.MusicTab {
+  display: none; /* hide tabs by default */
+  position: fixed; /* FLOATS OVER page */
+  left: 50%; /*Helps center tabups */
+  transform: translateX(-50%);
+  background-color: var(--bs-body-bg);
+  border: 2px solid var(--bs-border-color);
+  color: var(--bs-body-color);
+  padding: 20px;
+  z-index: 999; /* above page content */
+  max-width: 70%;
+  max-height: 80vh; /* vh = view's height (I can use it to force a smaller size?*/
+  min-width: 70%;
+  border-radius: 16px;
+  min-height: 200px;
+  overflow: auto; /* scroll if too tall */
+  font-family: "Hinge", sans-serif;
+  font-weight: bold;
+}
+
+/*Fits images onto tab contents */
+.MusicTab img {
+  min-height: 100px;
+  border-radius: 14px;
+  max-height: 400px;
+}
+
+/* Custom cursor */
+.MusicPointer:hover {
+  cursor: url("../UniversalAssets/musiccursorPointer.png"), default !important;
+}
+
+/*Bootstrap NAVBAR Customization */
+.navbar {
+  font-family: "Gajraj", sans-serif;
+}
+
+.navbar-nav button {
+  font-size: 25px;
+  margin: 0 10px;
+}
+
+.NavbarCustomColor {
+  /*  Navbar Color  */
+  background-color: #1d4b38; /* Example: teal background */
+}
+
+.video-thumb {
+  cursor: pointer; /* shows a hand when you hover */
+  transition: 0.3s ease; /* smooth hover effect */
+  border-radius: 10px; /* rounded corners */
+}
+
+.video-thumb:hover {
+  transform: scale(1.03); /* makes it "pop" a little on hover */
+  opacity: 0.8;
+}
