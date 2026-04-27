@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ant's Slot Machine</title>
+    <link rel="icon" type="img" href="UniversalAssets/AntLogo.png">
+    <link rel="stylesheet" href="CSS/style.css" />
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <style> @font-face {
+    font-family: 'Nabla'; /*Golden Font */
+    src: url(Fonts/Nabla.ttf);
+  }
+  @font-face {
+    font-family: 'Hinge'; /*Golden Font */
+    src: url(Fonts/Hinge.ttf);
+  }</style>
+    <style>
+      :root {
+        --bg: #f1e0c7;
+        --panel: #fff;
+        --accent: #7b3fa3;
+        --accent-dark: #5a2b75;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        background: var(--bg);
+        color: #222;
+      }
+      .wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+
+      .machine {
+        width: 760px;
+        max-width: 95%;
+        background: linear-gradient(180deg, #ffffff, #faf5ff);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        padding: 18px;
+        border: 2px solid rgba(123, 63, 163, 0.12);
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .title img {
+        height: 44px;
+        border-radius: 8px;
+      }
+      .title h1 {
+        margin: 0;
+        font-size: 20px;
+        color: var(--accent-dark);
+      }
+
+      .reels {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        align-items: flex-start;
+        margin-bottom: 14px;
+      }
+
+      .reel {
+        width: 220px;
+        height: 220px;
+        background: linear-gradient(180deg, #fff, #f7f3ff);
+        border-radius: 12px;
+        border: 2px solid rgba(0, 0, 0, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .reel img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: translateY(0);
+        transition: transform 120ms linear;
+      }
+
+      .controls {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .spin-btn {
+        background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(123, 63, 163, 0.25);
+      }
+      .spin-btn[disabled] {
+        opacity: 0.6;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .info {
+        text-align: center;
+        color: #333;
+        font-size: 14px;
+      }
+
+      .result {
+        margin-top: 10px;
+        text-align: center;
+        font-weight: 600;
+        color: var(--accent-dark);
+        min-height: 22px;
+      }
+
+      /* small responsive */
+      @media (max-width: 720px) {
+        .reels {
+          gap: 8px;
+        }
+        .reel {
+          width: 28vw;
+          height: 28vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="machine" role="application" aria-label="Slot machine">
+        <div class="header">
+          <div class="title">
+            <img
+              src="AntLogo.png"
+              alt="logo"
+              onerror="this.style.display='none'"
+            />
+            <h1>Ant's Slot Machine</h1>
+          </div>
+          <div style="text-align: right">
+            <div style="font-size: 12px; color: #555">
+              Click <strong>Spin</strong> to play
+            </div>
+          </div>
+        </div>
+
+        <!-- Reels -->
+        <div class="reels" id="reels">
+          <div class="reel" data-index="0">
+            <img id="img-0" src="" alt="reel 1" />
+          </div>
+          <div class="reel" data-index="1">
+            <img id="img-1" src="" alt="reel 2" />
+          </div>
+          <div class="reel" data-index="2">
+            <img id="img-2" src="" alt="reel 3" />
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button id="spinBtn" class="spin-btn">SPIN</button>
+        </div>
+
+        <div class="info">
+          <div class="result" id="resultText"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Existing audio elements (use your real files/paths) -->
+    <audio id="KRockSample">
+      <source src="MainPageMusic/FreakinBadXdinary.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="BrokenHeartSample">
+      <source
+        src="MainPageMusic/ConanGreyPeopleWatching.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <audio id="KPopSample">
+      <source src="MainPageMusic/WannabeItzy.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="BrunoMars">
+      <source src="Slots/BrunoMarsGrenade.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="JustinTimberlake">
+      <source src="Slots/JustinTimberlakeMirrors.mp3 " type="audio/mpeg" />
+    </audio>
+    <script src="JavaScript/main.js"></script>
+
+    <script>
+      /* Corrected slot machine script with fix for falsy index bug */
+
+      // SYMBOL DEFINITION
+      const SYMBOLS = [
+        {
+          name: "XdinaryHeroes",
+          src: "KRockImages/KRockXdinary1.jpg",
+          audioId: "KRockSample",
+        },
+        {
+          name: "ConanGrey",
+          src: "BrokenHeartImages/ConanGrey.jpg",
+          audioId: "BrokenHeartSample",
+        },
+        {
+          name: "ITZY",
+          src: `KPopImages/KPopItzy.jpg `,
+          audioId: "KPopSample",
+        },
+        {
+          name: "BrunoMars",
+          src: "Slots/BrunoMarsGrenade.jpg",
+          audioId: "BrunoMars",
+        },
+        {
+          name: "JustinTimberlake",
+          src: "Slots/JustinTimberlakeMirrors.jpg",
+          audioId: "JustinTimberlake",
+        },
+      ];
+
+      function stopAllAudio() {
+        document.querySelectorAll("audio").forEach((a) => {
+          try {
+            a.pause();
+            a.currentTime = 0;
+          } catch (e) {}
+        });
+      }
+
+      const reelCount = 3;
+      const reels = [];
+      for (let i = 0; i < reelCount; i++) {
+        reels.push({
+          imgEl: document.getElementById(`img-${i}`),
+          intervalId: null,
+          spinning: false,
+          finalSymbolIndex: null,
+        });
+      }
+
+      function initReels() {
+        for (let i = 0; i < reelCount; i++) {
+          const s = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+          reels[i].imgEl.src = s.src;
+          reels[i].imgEl.alt = s.name;
+          reels[i].finalSymbolIndex = SYMBOLS.findIndex((x) => x.src === s.src);
+        }
+      }
+      initReels();
+
+      const spinBtn = document.getElementById("spinBtn");
+      const resultText = document.getElementById("resultText");
+      let isSpinning = false;
+
+      spinBtn.addEventListener("click", () => {
+        if (isSpinning) return;
+        startSpin();
+      });
+
+      function startSpin() {
+        isSpinning = true;
+        spinBtn.disabled = true;
+        resultText.textContent = "Spinning...";
+        stopAllAudio();
+
+        // reset final indexes
+        for (let r of reels) r.finalSymbolIndex = null;
+
+        for (let i = 0; i < reelCount; i++) {
+          startReelSpin(i);
+        }
+
+        const durations = [
+          1600 + Math.random() * 700,
+          2000 + Math.random() * 700,
+          2400 + Math.random() * 700,
+        ];
+
+        durations.forEach((d, idx) => {
+          setTimeout(() => stopReel(idx), Math.floor(d));
+        });
+
+        setTimeout(() => finalizeSpin(), Math.max(...durations) + 400);
+      }
+
+      function startReelSpin(index) {
+        const reel = reels[index];
+        if (reel.spinning) return;
+        reel.spinning = true;
+        reel.intervalId = setInterval(() => {
+          const s = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+          reel.imgEl.style.transform = `translateY(${Math.random() * 6 - 3}px)`;
+          reel.imgEl.src = s.src;
+          reel.imgEl.alt = s.name;
+        }, 80);
+      }
+
+      function stopReel(index) {
+        const reel = reels[index];
+        if (!reel.spinning) return;
+        clearInterval(reel.intervalId);
+        reel.intervalId = null;
+        reel.spinning = false;
+
+        // pick final symbol
+        const finalIndex = Math.floor(Math.random() * SYMBOLS.length);
+        reel.finalSymbolIndex = finalIndex;
+        const s = SYMBOLS[finalIndex];
+        reel.imgEl.src = s.src;
+        reel.imgEl.alt = s.name;
+        reel.imgEl.style.transform = "translateY(0)";
+      }
+
+      function finalizeSpin() {
+        if (reels.some((r) => r.spinning)) {
+          setTimeout(finalizeSpin, 120);
+          return;
+        }
+
+        // Build results using explicit check so index 0 is NOT falsy
+        const results = reels.map((r) => {
+          let idx;
+          if (r.finalSymbolIndex !== null && r.finalSymbolIndex !== undefined) {
+            idx = r.finalSymbolIndex;
+          } else {
+            // fallback: try to match current src
+            idx = SYMBOLS.findIndex((s) => s.src === r.imgEl.src);
+            if (idx < 0) idx = 0; // safety fallback
+          }
+          return SYMBOLS[idx];
+        });
+
+        const names = results.map((r) => r.name);
+        const unique = [...new Set(names)];
+
+        stopAllAudio();
+
+        if (unique.length === 1) {
+          const only = unique[0];
+          const sym = SYMBOLS.find((s) => s.name === only);
+          resultText.textContent = `Result: ${only} ×3 — playing ${only}`;
+          if (sym && sym.audioId) playAudio(sym.audioId);
+        } else {
+          resultText.textContent = `Result: ${names.join(
+            " | "
+          )} — mixed: playing ${unique.join(", ")}`;
+          unique.forEach((u) => {
+            const sym = SYMBOLS.find((s) => s.name === u);
+            if (sym && sym.audioId) playAudio(sym.audioId, true);
+          });
+        }
+
+        setTimeout(() => {
+          isSpinning = false;
+          spinBtn.disabled = false;
+        }, 300);
+      }
+
+      function playAudio(id, allowOverlap = false) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        try {
+          if (!allowOverlap) {
+            stopAllAudio();
+            el.currentTime = 0;
+            el.play();
+          } else {
+            const clone = el.cloneNode(true);
+            clone.onended = () => clone.remove();
+            clone.currentTime = 0;
+            document.body.appendChild(clone);
+            clone.play().catch(() => {
+              clone.remove();
+            });
+          }
+        } catch (e) {}
+      }
+
+      document.querySelectorAll("audio").forEach((a) => (a.preload = "auto"));
+    </script>
+
+   <nav class="navbar navbar-expand-lg NavbarCustomColor navbar-dark fixed-top ">
+      <div class="container d-flex justify-content-between">
+
+        <!-- LEFT SIDE: MAIN PAGE BUTTON -->
+        <a class="navbar-brand MusicPointer" href="index.html">
+          Main Page
+        </a>
+
+        <!-- CENTERED GENRE BUTTONS -->
+        <!-- mx-auto centers this whole group -->
+        <div class="mx-auto">
+          <div class="navbar-nav ">
+
+            <button class="nav-link btn btn-link text-white MusicPointer"
+              onclick="openGenre(event, 'KRock')">
+              K-Rock
+            </button>
+
+            <button class="nav-link btn btn-link text-white MusicPointer"
+              onclick="openGenre(event, 'HappyAlt')">
+              HappyAlt
+            </button>
+
+            <button class="nav-link btn btn-link text-white MusicPointer"
+              onclick="openGenre(event, 'BrokenHeart')">
+              BrokenHeart
+            </button>
+
+            <button class="nav-link btn btn-link text-white MusicPointer"
+              onclick="openGenre(event,'KPop')">
+              KPop
+            </button>
+
+          </div>
+        </div>
+
+    <!-- RIGHT SIDE: RANDOM BUTTON -->
+    <a class="btn btn-outline-light MusicPointer" href="slots.html"
+       style="font-family: Nabla; font-size: 20px;">
+      Random
+    </a>
+
+  </div>
+</nav>
+    </div>
+    <!-- Tab content -->
+    <div id="KRock" class="MusicTab">
+      <a href="KRock.html"><h3 class="MusicPointer">Korean ROCK</h3></a>
+      <!--Displays various images of Korean Rock Bands-->
+      <img src="KRockImages/KRockXdinary1.jpg" alt="none" />
+      <img
+        src="https://6.soompi.io/wp-content/uploads/image/20240522015544_LE-SSERAFIM-Xdinary-Heroes-GI-DLE-TXT.jpg?s=900x600&e=t"
+        alt="none"
+        style="max-height: 200px"
+      />
+      <img
+        src="https://www.hollywoodreporter.com/wp-content/uploads/2024/04/The-Rose-Performs-Coachella-Split-Publicity-H-2024.jpg"
+        alt="none"
+        class="frames"
+        style="max-height: 200px"
+      />
+      <p>My Favorite Genre, what can i say ¯\_(ツ)_/¯</p>
+    </div>
+
+    <div id="HappyAlt" class="MusicTab">
+      <a href="HappyAlt.html"><h3 class="MusicPointer">HappyAlt</h3></a>
+      <p>"(>___<)"</p>
+    </div>
+
+    <div id="BrokenHeart" class="MusicTab">
+      <a href="BrokenHeart.html"><h3 class="MusicPointer">BrokenHeart</h3></a>
+      <p>:,(</p>
+      <img src="BrokenHeartImages/ConanGrey.jpg" alt="none" />
+    </div>
+    <div id="KPop" class="MusicTab">
+      <a href="KPop.html"><h3 class="MusicPointer">KPop</h3></a>
+      <p>Kpop</p>
+    </div>
+  </body>
+</html>

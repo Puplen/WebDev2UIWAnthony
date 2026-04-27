@@ -1,0 +1,817 @@
+<!DOCTYPE html> 
+
+<html lang="en"> 
+
+  <head> 
+
+    <meta charset="UTF-8" /> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+
+    <title>Page Title</title> 
+
+    <link rel="icon" type="img" href="UniversalAssets/AntLogo.png"> 
+
+
+
+ 
+
+    <!--  BOOTSTRAP   --> 
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> 
+    <link rel="stylesheet" href="CSS/style.css" /> 
+
+  </head> 
+
+   
+
+  <style > 
+
+     @font-face { 
+
+    font-family: 'Nabla'; /*Golden Font */ 
+
+    src: url(Fonts/Nabla.ttf); 
+
+  } 
+
+  @font-face { 
+
+    font-family: 'Hinge'; /*Golden Font */ 
+
+    src: url(Fonts/Hinge.ttf); 
+
+  } 
+
+ 
+
+img{ 
+
+  min-height: 100px; 
+
+  border-radius: 14px; 
+
+  max-height: 400px; 
+
+} 
+
+    .slideshow-container { 
+
+      position: relative; 
+
+      max-width: 500px; 
+
+      margin: auto; 
+
+      height: 550px; 
+
+    } 
+
+ 
+
+    .slide-image { 
+
+      width: 500px; 
+
+      max-height: 500px; 
+
+      min-height: auto; 
+
+      border-radius: 12px; 
+
+      display: block; 
+
+      margin: auto; 
+
+      box-shadow: 0 0 10px rgba(255,255,255,0.3); 
+
+    } 
+
+ 
+
+    /*Navigation Buttons For Slide Show */ 
+
+    .nav-buttons { 
+
+      margin-top: 15px; 
+
+    } 
+
+/** 
+
+    button { 
+
+      background-color: #444; 
+
+      color: white; 
+
+      border: none; 
+
+      padding: 10px 20px; 
+
+      margin: 5px; 
+
+      border-radius: 8px; 
+
+      font-size: 16px; 
+
+      cursor: pointer; 
+
+      transition: background-color 0.3s; 
+
+    } 
+
+**/ 
+
+    button:hover { 
+
+      background-color: #666; 
+
+    } 
+
+   
+
+  </style> 
+
+ 
+
+<!--Refrences the JAVASCRIPT in another folder--> 
+
+  <script src="JavaScript/main.js"> </script> 
+
+ 
+
+  
+
+  <script>    //*Popup for volume notification 
+
+    function WelcomePopup(){ 
+
+      alert("Welcome!!!\nPlease make sure you have volume on to enjoy this website to its full potential") 
+
+    } 
+
+ /*!
+ * Color mode toggler for Bootstrap's docs (https://getbootstrap.com/)
+ * Copyright 2011-2025 The Bootstrap Authors
+ * Licensed under the Creative Commons Attribution 3.0 Unported License.
+ */
+
+  </script> 
+
+  <!--<script> 
+
+   const images = ["pic1.jpg", "pic2.jpg", "pic3.jpg"]; // placeholders 
+
+let currentIndex = 0; 
+
+ 
+
+function showSlide(index) { 
+
+  const img = document.getElementById("slideshow-image"); 
+
+  img.src = images[index]; 
+
+} 
+
+ 
+
+function nextSlide() { 
+
+  currentIndex = (currentIndex + 1) % images.length; 
+
+  showSlide(currentIndex); 
+
+} 
+
+ 
+
+function prevSlide() { 
+
+  currentIndex = (currentIndex - 1 + images.length) % images.length; 
+
+  showSlide(currentIndex); 
+
+} 
+
+ 
+
+// Show the first slide on load 
+
+showSlide(currentIndex); 
+
+      </script> 
+
+    --> 
+
+ 
+
+ 
+
+  <!--PopUp on load--> 
+
+   
+
+  <body onload="WelcomePopup()" > 
+
+    <div class="container"> 
+
+    <!-- Changes font of buttons to StereoTones SCI FI( I dont like it but will change for the sake of the assignment :( )--> 
+
+ 
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top"> 
+
+      <div class="container d-flex justify-content-between"> 
+
+ 
+
+        <!-- LEFT SIDE: MAIN PAGE BUTTON --> 
+
+        <a class="navbar-brand MusicPointer btn-outline-light btn" href="index.html"> 
+
+          Main Page 
+
+        </a> 
+
+ 
+
+        <!-- CENTERED GENRE BUTTONS --> 
+
+        <!-- mx-auto centers this whole group --> 
+
+        <div class="mx-auto"> 
+
+          <div class="navbar-nav"> 
+
+ 
+
+            <button class="nav-link btn btn-link btn-outline-secondary MusicPointer" 
+
+              onclick="openGenre(event, 'KRock')"> 
+
+              K-Rock 
+
+            </button> 
+
+ 
+
+            <button class="nav-link btn btn-link btn-outline-secondary MusicPointer" 
+
+              onclick="openGenre(event, 'HappyAlt')"> 
+
+              HappyAlt 
+
+            </button> 
+
+ 
+
+            <button class="nav-link btn btn-link btn-outline-secondary MusicPointer" 
+
+              onclick="openGenre(event, 'BrokenHeart')"> 
+
+              BrokenHeart 
+
+            </button>  
+
+ 
+
+            <button class="nav-link btn btn-link btn-outline-secondary  MusicPointer" 
+
+              onclick="openGenre(event,'KPop')"> 
+
+              KPop 
+
+            </button> 
+
+ 
+
+          </div> 
+
+        </div> 
+
+ 
+
+    <!-- RIGHT SIDE: RANDOM BUTTON --> 
+<div class="nav-item dropup position-fixed bottom-0 end-0 pb-3 px-1">
+  <button
+    class="btn dropdown-toggle"
+    id="bd-theme"
+    type="button"
+    data-bs-toggle="dropdown"
+    aria-expanded="false"
+  >
+    Theme
+  </button>
+
+  <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme">
+    <!-- Default Bootstrap -->
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="light">
+        ☀️ Light
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="dark">
+        🌙 Dark
+      </button>
+    </li>
+
+    <li><hr class="dropdown-divider" /></li>
+
+    <!-- YOUR CUSTOM THEMES -->
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="ocean">
+        🌊 Ocean
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="forest">
+        🌲 Forest
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="cyber">
+        🤖 Cyber
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="midnight">
+        🌙 Midnight
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="sunset">
+        🌅 Sunset
+      </button>
+    </li>
+    <li>
+      <button type="button" class="dropdown-item" data-bs-theme-value="pastel">
+        🎨 Pastel
+      </button>
+    </li>
+  </ul>
+</div>
+
+
+    <a class="btn btn-outline-light MusicPointer" href="slots.html" 
+
+       style="font-family: Nabla; font-size: 20px;"> 
+
+      Random 
+
+    </a> 
+
+    <a class ="btn btn-outline-light MusicPointer" href="Game.html"
+
+      style="font-family: Nabla; font-size: 20px;">
+    Memory
+  </a>
+
+ 
+
+  </div> 
+
+</nav> 
+
+ 
+
+    <!--Audio Player Ids to later be referenced--> 
+
+    <audio id="KRockSample"> 
+
+      <source 
+
+        src="MainPageMusic/FreakinBadXdinary.mp3" 
+
+        type="audio/mp3" 
+
+      ></source> 
+
+    </audio> 
+
+    <audio id="BrokenHeartSample"> 
+
+      <source 
+
+        src="MainPageMusic/ConanGreyPeopleWatching.mp3" 
+
+        type="audio/mp3" 
+
+      ></source> 
+
+    </audio> 
+
+    <audio id="KPopSample"> 
+
+      <source 
+
+        src="MainPageMusic/WannabeItzy.mp3" 
+
+        type="audio/mp3" 
+
+      ></source> 
+
+    </audio> 
+
+     
+
+ 
+
+    <!-- Tab content --> 
+
+    <div id="KRock" class="MusicTab"> 
+
+      <a href="KRock.html"><h3 class="MusicPointer">Korean ROCK</h3></a> 
+
+      <!--Displays various images of Korean Rock Bands--> 
+
+      <img src="KRockImages/KRockXdinary1.jpg" alt="none" /> 
+
+      <img src="https://6.soompi.io/wp-content/uploads/image/20240522015544_LE-SSERAFIM-Xdinary-Heroes-GI-DLE-TXT.jpg?s=900x600&e=t" alt="none" style="max-height: 200px;"/> 
+
+      <img src="https://www.hollywoodreporter.com/wp-content/uploads/2024/04/The-Rose-Performs-Coachella-Split-Publicity-H-2024.jpg" alt="none" class="frames" style="max-height: 200px;"> 
+
+      <p>My Favorite Genre, what can i say ¯\_(ツ)_/¯</p> 
+
+    </div> 
+
+ 
+
+    <div id="HappyAlt" class="MusicTab"> 
+
+      <a href="HappyAlt.html"><h3 class="MusicPointer">HappyAlt</h3></a> 
+
+      <p>"(>___<)"</p> 
+
+  
+
+    </div> 
+
+ 
+
+    <div id="BrokenHeart" class="MusicTab"> 
+
+      <a href="BrokenHeart.html"><h3 class="MusicPointer">BrokenHeart</h3></a> 
+
+      <p>:,(</p> 
+
+      <img src="BrokenHeartImages/ConanGrey.jpg" alt="none"> 
+
+    </div> 
+
+    <div id="KPop" class="MusicTab"> 
+
+      <a href="KPop.html"><h3 class="MusicPointer">KPop</h3></a> 
+
+      <p>Kpop</p> 
+
+      <img src="KPopImages/KPopCosmicRedVelvet.jpg" alt="none"> 
+
+      <Img src="KPopImages/KPopItzy.jpg"> 
+
+    </div> 
+
+     
+
+    <!--Using Breaks to insert blank spaces as a cheat--> 
+
+    <br><br> 
+
+    <div class="frames"> 
+
+      <br> 
+
+    <div style=" 
+
+        display: block; 
+
+        border: 20px solid #00764f;  
+
+        max-width: fit-content; 
+
+        margin-left: auto; 
+
+        margin-right: auto; 
+
+        border-radius: 50px; 
+
+        font-family: 'Nabla', sans-serif; 
+
+      " 
+
+      class="img-thumbnail" 
+
+    > 
+
+    <!-- The little Center Tab/Menu on Main Screen --> 
+
+      <h1 style="padding: 10; font-size: 60px; text-align: center;"> 
+
+        <img src="UniversalAssets/AntLogo.png" alt="none" height="60"style="padding: 5px;" /> 
+
+        Ant With a Blog
+
+        <img src="UniversalAssets/AntClipArt.png" alt="none" height="55" style="padding: 5px;" /> 
+
+      </h1> 
+
+    </div> 
+
+     
+
+  <br> 
+
+      <div class="slideshow-container"> 
+
+    <!-- The image displayed changes in JavaScript --> 
+
+    <!--  img-thumbnail by bootstrap  --> 
+
+    <img id="slide" class="slide-image img-thumbnail" style="border: 1px solid black" src="KRockImages/KRockXdinary1.jpg" alt="Slideshow Image" /> 
+
+  </div> 
+
+ 
+
+  <!-- Buttons --> 
+
+   <div class ="container mt-3"> 
+
+  <div style="text-align: center; padding-top: 8px;"> 
+
+    <!-- Uses Bootstrap for buttons?--> 
+
+    <button type="button" class="btn btn-secondary" onclick="prevSlide()">⟨ Prev</button> 
+
+    <button type="button" class="btn btn-secondary" onclick="nextSlide()">Next ⟩</button> 
+
+  </div> 
+
+  </div> 
+
+ 
+
+  <script> 
+
+    // ====== JavaScript Section FOR slideshow ====== 
+
+    // Potentional for adding audioplayers to the slideshow 
+
+    // List of image paths 
+
+    const images = [ 
+
+      "KRockImages/KRockXdinary1.jpg", 
+
+      "BrokenHeartImages/ConanGrey.jpg", 
+
+      "Slots/BrunoMarsGrenade.jpg", 
+
+      "KPopImages/KPopItzy.jpg", 
+
+      "KPopImages/KPopCosmicRedVelvet.jpg" 
+
+    ]; 
+
+ 
+
+    // Track current image index 
+
+    let currentIndex = 0; 
+
+ 
+
+    // Get the <img> element 
+
+    const slide = document.getElementById("slide"); 
+
+ 
+
+    // Show next image 
+
+    function nextSlide() { 
+
+      currentIndex++; 
+
+      if (currentIndex >= images.length) { 
+
+        currentIndex = 0; // loop back to first 
+
+      } 
+
+      slide.src = images[currentIndex]; 
+
+    } 
+
+ 
+
+    // Show previous image 
+
+    function prevSlide() { 
+
+      currentIndex--; 
+
+      if (currentIndex < 0) { 
+
+        currentIndex = images.length - 1; // go to last 
+
+      } 
+
+      slide.src = images[currentIndex]; 
+
+    } 
+
+  </script> 
+
+ 
+
+ 
+
+<div class ="container mt-3" style="text-align: center; padding-top: 8px;"> 
+
+ 
+
+<h2>Music Player</h2> 
+
+<p id="currentSong">Now Playing: None</p> 
+
+ 
+
+ 
+<h3>Search Songs</h3>
+
+<div style="position: relative; width: 300px;">
+    <input 
+        id="SongSearchBox" 
+        type="text" 
+        placeholder="Search for a song..."
+        oninput="HandleSearchTyping()"
+        style="width: 100%; padding: 8px;"
+    >
+
+    <div 
+        id="SearchResultsBox"
+        style="
+            display: none;
+            position: absolute;
+            background: white;
+            border: 1px solid #999;
+            width: 100%;
+            max-height: 150px;
+            overflow-y: auto;
+            z-index: 9999;
+        ">
+    </div>
+</div>
+
+<br>
+
+ 
+
+<iframe id="videoFrame" width="560" height="315"  
+
+        style="border:1px solid black"></iframe> 
+
+<h3>History Log</h3> 
+
+<div id="historyLog"> 
+
+</div> 
+
+
+<h3>Songs</h3> 
+
+<button class="btn btn-secondary" onclick="SelectSong(0)">Xdinary Heroes</button> 
+
+<button class="btn btn-secondary" onclick="SelectSong(1)">Conan Gray</button> 
+
+<button class="btn btn-secondary" onclick="SelectSong(2)">Bruno Mars</button> 
+
+<button class="btn btn-secondary" onclick="SelectSong(3)">ITZY</button> 
+
+<button class="btn btn-secondary" onclick="SelectSong(4)">Red Velvet</button> 
+
+<button class="btn btn-secondary" onclick="SelectSong(5)">DAY6</button> 
+
+<button class="btn btn-secondary" onclick="SelectSong(6)">Olivia Rodrigo</button> 
+
+ 
+
+<br><br> 
+
+<button class="btn btn-secondary" onclick="GoBack()">Back</button> 
+
+</div> 
+
+<br>
+<br>
+<br>
+<br>
+
+<script >
+</script> 
+
+ 
+
+ 
+
+ 
+
+      <!--Break Tags for Broken Lines 
+
+        This is really just to make space to just how scrolling affects the page & MenuBar--> 
+
+  <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br> 
+
+    <pre> 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+    </pre>  
+
+    <p>L to all my losers</p> 
+
+    <h1 style="text-align: center;">CONGRATS! THIS WAS PURELY TO CHECK THE MENU BAR UPTOP</h1> 
+
+     
+
+    </div> 
+
+    </div>
+
+ 
+
+ 
+ 
+    <!--  Reference Script --> <!-- Didn't work if I placed it in the head tag so trying it here.-->
+    <script src="JavaScript/Music.js"></script>
+    <!-- BootStrap Script for Themes-->
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const html = document.documentElement;
+  const themeButtons = document.querySelectorAll("[data-bs-theme-value]");
+  const themeToggleButton = document.getElementById("bd-theme");
+
+  // Apply theme
+  function setTheme(theme) {
+    if (theme === "auto") {
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      html.setAttribute("data-bs-theme", prefersDark ? "dark" : "light");
+    } else {
+      html.setAttribute("data-bs-theme", theme);
+    }
+
+    localStorage.setItem("theme", theme);
+    updateButtonText(theme);
+  }
+
+  // Update dropdown button label
+  function updateButtonText(theme) {
+    if (!themeToggleButton) return;
+    themeToggleButton.textContent = "Theme: " + theme.charAt(0).toUpperCase() + theme.slice(1);
+  }
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem("theme") || "light";
+  setTheme(savedTheme);
+
+  // Button click listeners
+  themeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const theme = button.getAttribute("data-bs-theme-value");
+      setTheme(theme);
+    });
+  });
+
+});
+</script>
+
+
+</script>
+  </body> 
+
+</html> 
+
+ 
+
+ 

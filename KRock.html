@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KRock</title>
+    <link rel="icon" type="img" href="UniversalAssets/AntLogo.png" />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <!--  BOOTSTRAP  -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <style>
+    /*Internal CSS (THIS IS MAINLY FOR MY "PHOTO GRID")*/
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .column {
+      flex: 33%; /* or 33%, 25%, etc */
+      padding: 0 4px;
+    }
+
+    .column img {
+      width: 100%; /* fills its column */
+      height: auto;
+      display: block;
+      margin-top: 8px;
+    }
+  </style>
+  <style>
+    @font-face {
+      font-family: "Nabla"; /*Golden Font */
+      src: url(Fonts/Nabla.ttf);
+    }
+    @font-face {
+      font-family: "Hinge"; /*Golden Font */
+      src: url(Fonts/Hinge.ttf);
+    }
+  </style>
+  <script src="JavaScript/main.js"></script>
+  <header>
+    <div class="tabframes">
+      <!-- Tab buttons -->
+      <!-- Added a BOOTSTRAP NAVBAR-->
+      <nav
+        class="navbar navbar-expand-lg NavbarCustomColor navbar-dark fixed-top"
+      >
+        <div class="container d-flex justify-content-between">
+          <!-- LEFT SIDE: MAIN PAGE BUTTON -->
+          <a class="navbar-brand MusicPointer" href="index.html"> Main Page </a>
+
+          <!-- CENTERED GENRE BUTTONS -->
+          <!-- mx-auto centers this whole group -->
+          <div class="mx-auto">
+            <div class="navbar-nav">
+              <button
+                class="nav-link btn btn-link text-white MusicPointer"
+                onclick="openGenre(event, 'KRock')"
+              >
+                K-Rock
+              </button>
+
+              <!-- button class="nav-link btn btn-link text-white MusicPointer"
+              onclick="openGenre(event, 'HappyAlt')">
+              HappyAlt
+            </button> -->
+
+              <button
+                class="nav-link btn btn-link text-white MusicPointer"
+                onclick="openGenre(event, 'BrokenHeart')"
+              >
+                BrokenHeart
+              </button>
+
+              <button
+                class="nav-link btn btn-link text-white MusicPointer"
+                onclick="openGenre(event,'KPop')"
+              >
+                KPop
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: RANDOM BUTTON -->
+          <a
+            class="btn btn-outline-light MusicPointer"
+            href="slots.html"
+            style="font-family: Nabla; font-size: 20px"
+          >
+            Random
+          </a>
+        </div>
+      </nav>
+    </div>
+    <!-- Tab content -->
+    <div id="KRock" class="MusicTab">
+      <a href="KRock.html"><h3 class="MusicPointer">Korean ROCK</h3></a>
+      <!--Displays various images of Korean Rock Bands-->
+      <img src="KRockImages/KRockXdinary1.jpg" alt="none" />
+      <img
+        src="https://6.soompi.io/wp-content/uploads/image/20240522015544_LE-SSERAFIM-Xdinary-Heroes-GI-DLE-TXT.jpg?s=900x600&e=t"
+        alt="none"
+        style="max-height: 200px"
+      />
+      <img
+        src="https://www.hollywoodreporter.com/wp-content/uploads/2024/04/The-Rose-Performs-Coachella-Split-Publicity-H-2024.jpg"
+        alt="none"
+        class="frames"
+        style="max-height: 200px"
+      />
+      <p>My Favorite Genre, what can i say ¯\_(ツ)_/¯</p>
+    </div>
+
+    <div id="HappyAlt" class="MusicTab">
+      <a href="HappyAlt.html"><h3 class="MusicPointer">HappyAlt</h3></a>
+      <p>"(>___<)"</p>
+    </div>
+
+    <div id="BrokenHeart" class="MusicTab">
+      <a href="BrokenHeart.html"><h3 class="MusicPointer">BrokenHeart</h3></a>
+      <p>:,(</p>
+      <img src="BrokenHeartImages/ConanGrey.jpg" alt="none" />
+    </div>
+    <div id="KPop" class="MusicTab">
+      <a href="KPop.html"><h3 class="MusicPointer">KPop</h3></a>
+      <p>Kpop</p>
+      <img src="KPopImages/KPopCosmicRedVelvet.jpg" alt="none" />
+      <img src="KPopImages/KPopItzy.jpg" />
+    </div>
+  </header>
+
+  <body class="container-sm">
+    <div id="KRock" class="MusicTab">
+      <a href="KRock.html"><h3 class="MusicPointer">Korean ROCK</h3></a>
+      <!--Displays various images of Korean Rock Bands-->
+      <img src="KRockImages/KRockXdinary1.jpg" alt="none" />
+      <img
+        src="https://6.soompi.io/wp-content/uploads/image/20240522015544_LE-SSERAFIM-Xdinary-Heroes-GI-DLE-TXT.jpg?s=900x600&e=t"
+        alt="none"
+        style="max-height: 200px"
+      />
+      <img
+        src="https://www.hollywoodreporter.com/wp-content/uploads/2024/04/The-Rose-Performs-Coachella-Split-Publicity-H-2024.jpg"
+        alt="none"
+        class="frames"
+        style="max-height: 200px"
+      />
+      <p>My Favorite Genre, what can i say ¯\_(ツ)_/¯</p>
+    </div>
+
+    <div id="HappyAlt" class="MusicTab">
+      <a href="HappyAlt.html"><h3 class="MusicPointer">HappyAlt</h3></a>
+      <p>"(>___<)"</p>
+    </div>
+
+    <div id="BrokenHeart" class="MusicTab">
+      <a href="BrokenHeart.html"><h3 class="MusicPointer">BrokenHeart</h3></a>
+      <p>:,(</p>
+      <img src="BrokenHeartImages/ConanGrey.jpg" alt="none" />
+    </div>
+    <div id="KPop" class="MusicTab">
+      <a href="KPop.html"><h3 class="MusicPointer">KPop</h3></a>
+      <p>Kpop</p>
+    </div>
+
+    <div class="frames" style="max-width: 1100px; margin: auto">
+      <!--Division for Center my page-->
+      <div style="max-width: 900px; margin: auto">
+        <h1>K-ROCK for my rockers</h1>
+        <!--Division for tables of images-->
+
+        <div class="row">
+          <div class="column">
+            <img
+              src="KRockImages/AntAtXdinary.JPEG"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/9iV-RmWapk8"
+              alt="Xdinary 1-2"
+            />
+
+            <img
+              src="KRockImages/KRockXdinary1-2.jpg"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/YSZSCQkUnx4"
+              alt="Xdinary 1"
+            />
+
+            <img
+              src="KRockImages/KRockDay61.jpg"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/XXXXXXXX"
+              alt="Day6"
+            />
+          </div>
+
+          <div class="column">
+            <img
+              src="KRockImages/KRockDay62.webp"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/g2X2LdJAIpU"
+              alt="Day6 Shoot Me"
+            />
+
+            <img
+              src="KRockImages/KRockDay6Zombie.webp"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/k8gx-C7GCGU"
+              alt="Day6 repeat 2"
+            />
+            <img
+              src="KRockImages/AntAtXdinary.JPEG"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/9iV-RmWapk8"
+              alt="Xdinary 1-2"
+            />
+          </div>
+
+          <div class="column">
+            <img
+              src="KRockImages/KRockLucy.webp"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/tH8pgkd6FDI"
+              alt="Lucy The Band"
+            />
+
+            <img
+              src="KRockImages/KRockRose1.webp"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/fuzLp9gDcwY"
+              alt="The Rose repeat"
+            />
+
+            <img
+              src="KRockImages/KRockNFlying.jpg"
+              class="video-thumb"
+              data-video="https://www.youtube.com/embed/VpaUh_BGqE0"
+              alt="KRockNFlying"
+            />
+          </div>
+        </div>
+      </div>
+      <script>
+        // Turns IMGS into iframes of videos
+        document.querySelectorAll(".video-thumb").forEach((img) => {
+          img.addEventListener("click", function () {
+            const videoUrl = this.getAttribute("data-video");
+            const iframe = document.createElement("iframe");
+            iframe.src = videoUrl + "?autoplay=1";
+            iframe.width = "100%";
+            iframe.height = "315";
+            iframe.frameBorder = "0";
+            iframe.allow =
+              "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            iframe.allowFullscreen = true;
+
+            this.parentNode.replaceChild(iframe, this);
+          });
+        });
+      </script>
+    </div>
+  </body>
+</html>
