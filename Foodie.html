@@ -116,7 +116,7 @@
 
 
     <div class="frames"  style="max-width: 1100px; margin: auto">
-    <h1>K-Pop for my basic people</h1>
+    <h1>    I Try, I Eat, I Rate</h1>
 <!--  centers all the K-Pop -->
 <div style="max-width: 900px; margin: auto">
   <div class="row">
@@ -153,10 +153,16 @@
            class="video-thumb"
            data-video="https://www.youtube.com/embed/fE2h3lGlOsk" />
 
-      <img src="KPopImages/KpopAteez.jpg"
-           alt="ATEEZ - Bouncy"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/JOF2ZTqvzwY" />
+      <video
+        class="media-item"
+        data-type="video-file"
+        data-src="videos/myvideo.mp4"
+        muted
+        preload="metadata"
+        style="width:100%; border-radius:10px;"
+        >
+        <source src="videos/myvideo.mp4" type="video/mp4">
+        </video>
     </div>
 
     <!-- Third column -->
@@ -243,6 +249,48 @@
           });
         });
       });
+
+
+    // Turns IMGS into iframes of videos
+      document.addEventListener("DOMContentLoaded", () => {
+  const modal = new bootstrap.Modal(document.getElementById("mediaModal"));
+  const modalContent = document.getElementById("modalContent");
+
+  document.querySelectorAll(".media-item").forEach(item => {
+    const type = item.dataset.type;
+
+    // 🎥 AUTO-SET VIDEO THUMBNAIL
+    if (type === "video") {
+      const id = item.dataset.videoId;
+      item.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    }
+
+    item.addEventListener("click", () => {
+      modalContent.innerHTML = "";
+
+      if (type === "video-file") {
+  const src = item.dataset.src;
+
+  modalContent.innerHTML = `
+    <video controls style="width:100%; border-radius:10px;">
+      <source src="${src}" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  `;
+}
+
+      if (type === "image") {
+        const src = item.dataset.full;
+
+        modalContent.innerHTML = `
+          <img src="${src}" style="width:100%; border-radius:10px;">
+        `;
+      }
+
+      modal.show();
+    });
+  });
+});
     </script>
     <div class="nav-item dropup position-fixed bottom-0 end-0 pb-3 px-1">
       <button

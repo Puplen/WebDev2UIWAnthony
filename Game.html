@@ -33,13 +33,18 @@
       }
 
       #gameBoard {
-        display: grid;
-        grid-template-columns: repeat(10, 1fr); /* 10 columns */
-        grid-template-rows: repeat(3, auto); /* 3 rows */
-        gap: 10px;
-        max-width: 1100px;
-        margin: 30px auto;
-      }
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 12px;
+  justify-content: center;   /* centers grid */
+}
+
+/* optional: make stats look cleaner */
+#status, #timer, #scoreBoard {
+  background: rgba(0,0,0,0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
 
 .card {
   width: 100px;
@@ -301,13 +306,29 @@
 
     <BR>
     <BR>
-    <button onclick="restartGame()">Restart</button>
-    <div id="status">Matches: 0 / 15</div>
+ <div class="container d-flex flex-column align-items-center mt-5 pt-5">
+
+  <!-- GAME TITLE -->
+  <h1 class="mb-3">Memory Match</h1>
+
+  <!-- RESTART BUTTON   -->
+  <button class="btn btn-primary" onclick="restartGame()">Restart</button>
+
+  <!-- CONTROL PANEL -->
+  <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 mb-4">
+
+    
+
+    <div id="status" class="fw-bold">Matches: 0 / 15</div>
     <div id="timer">Time: 00:00</div>
     <div id="scoreBoard">Score: 1000</div>
 
-    <div id="gameBoard"></div>
+  </div>
 
+  <!-- GAME BOARD -->
+  <div id="gameBoard"></div>
+
+</div>
 <script>
   const gameBoard = document.getElementById("gameBoard");
   const statusText = document.getElementById("status");
