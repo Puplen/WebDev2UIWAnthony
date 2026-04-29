@@ -12,14 +12,10 @@
 
     <link rel="icon" type="img" href="UniversalAssets/AntLogo.png"> 
 
-
-
- 
-
     <!--  BOOTSTRAP   --> 
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"> 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> 
+   
     <link rel="stylesheet" href="CSS/style.css" /> 
 
   </head> 
@@ -70,6 +66,74 @@ img{
 
  
 
+    /* Previous/Next button styling */ 
+
+    .prev, .next { 
+
+      cursor: pointer; 
+
+      position: absolute; 
+
+      top: 50%; 
+
+      width: auto; 
+
+      padding: 16px; 
+
+      margin-top: -22px; 
+
+      color: white; 
+
+      font-weight: bold; 
+
+      font-size: 18px; 
+
+      transition: 0.6s ease; 
+
+      border-radius: 0 3px 3px 0; 
+
+      background-color: rgba(0, 0, 0, 0.5); 
+
+      border: none; 
+
+      user-select: none; 
+
+      z-index: 10; 
+
+    } 
+
+ 
+
+    /* Position the "next button" to the right */ 
+
+    .next { 
+
+      right: 0; 
+
+      border-radius: 3px 0 0 3px; 
+
+    } 
+
+ 
+
+    /* On hover, add a darker background */ 
+
+    .prev:hover, .next:hover { 
+
+      background-color: rgba(0, 0, 0, 0.8); 
+
+    } 
+
+ 
+
+    .prev:active, .next:active { 
+
+      transform: scale(0.95); 
+
+    } 
+
+ 
+
     .slide-image { 
 
       width: 500px; 
@@ -90,11 +154,73 @@ img{
 
  
 
-    /*Navigation Buttons For Slide Show */ 
+    .slide-video { 
 
-    .nav-buttons { 
+      width: 500px; 
 
-      margin-top: 15px; 
+      max-height: 500px; 
+
+      min-height: auto; 
+
+      border-radius: 12px; 
+
+      display: block; 
+
+      margin: auto; 
+
+      box-shadow: 0 0 10px rgba(255,255,255,0.3); 
+
+    } 
+
+ 
+
+    /* Gallery Caption Container */ 
+
+    .gallery-caption-container { 
+
+      max-width: 500px; 
+
+      margin: auto; 
+
+      padding: 15px; 
+
+      background-color: rgba(255,255,255,0.05); 
+
+      border-radius: 8px; 
+
+      margin-top: 10px; 
+
+      border: 1px solid rgba(255,255,255,0.15); 
+
+    } 
+
+ 
+
+    .gallery-title { 
+
+      font-family: 'Nabla'; 
+
+      margin-bottom: 10px; 
+
+      font-size: 1.5rem; 
+
+      text-align: center; 
+
+      margin-top: 0; 
+
+    } 
+
+ 
+
+    .gallery-info { 
+
+      font-size: 0.95rem; 
+
+      text-align: center; 
+
+      margin-bottom: 0; 
+
+      line-height: 1.5; 
 
     } 
 
@@ -248,13 +374,18 @@ showSlide(currentIndex);
 
  
 
-            <button class="nav-link btn btn-link btn-outline-secondary MusicPointer" 
+  <a class ="btn btn-outline-light MusicPointer" href="Foodie.html"
+      style="font-family: Nabla; font-size: 20px;"
+      >
+    Food
+  </a>
 
-              onclick="openGenre(event, 'KRock')"> 
+    <a class ="btn btn-outline-light MusicPointer" href="Travel.html"
 
-              K-Rock 
+      style="font-family: Nabla; font-size: 20px;">
+    Abroad
+  </a>
 
-            </button> 
 
  
 <!--
@@ -365,12 +496,12 @@ showSlide(currentIndex);
     </a> 
 
     <a class ="btn btn-outline-light MusicPointer" href="Game.html"
-
-      style="font-family: Nabla; font-size: 20px;">
+      style="font-family: Nabla; font-size: 20px;"
+      >
     Memory
   </a>
 
- 
+
 
   </div> 
 
@@ -379,7 +510,7 @@ showSlide(currentIndex);
  
 
     <!--Audio Player Ids to later be referenced--> 
-
+  <!-- No More Audio (legacy code) 
     <audio id="KRockSample"> 
 
       <source 
@@ -416,17 +547,17 @@ showSlide(currentIndex);
 
     </audio> 
 
-     
-
+   
+  
  
 
-    <!-- Tab content --> 
-
+    <-- Tab content --> 
+    <!-- Legacy Code (TO BE DELETED)
     <div id="KRock" class="MusicTab"> 
 
       <a href="KRock.html"><h3 class="MusicPointer">Korean ROCK</h3></a> 
 
-      <!--Displays various images of Korean Rock Bands--> 
+      <--Displays various images of Korean Rock Bands 
 
       <img src="KRockImages/KRockXdinary1.jpg" alt="none" /> 
 
@@ -473,8 +604,8 @@ showSlide(currentIndex);
       <Img src="KPopImages/KPopItzy.jpg"> 
 
     </div> 
+  -->
 
-     
 
     <!--Using Breaks to insert blank spaces as a cheat--> 
 
@@ -524,31 +655,31 @@ showSlide(currentIndex);
 
   <br> 
 
-      <div class="slideshow-container"> 
+  <div class="slideshow-container"> 
 
-    <!-- The image displayed changes in JavaScript --> 
+    <!-- Media display (image or video) --> 
 
-    <!--  img-thumbnail by bootstrap  --> 
+    <img id="slide-image" class="slide-image img-thumbnail" style="border: 1px solid black; display: block;" alt="Gallery Content" /> 
 
-    <img id="slide" class="slide-image img-thumbnail" style="border: 1px solid black" src="KRockImages/KRockXdinary1.jpg" alt="Slideshow Image" /> 
+    <video id="slide-video" class="slide-video img-thumbnail" style="border: 1px solid black; display: none;" controls playsinline></video> 
+
+    <!-- Previous/Next Buttons --> 
+
+    <button class="prev" onclick="prevSlide()">❮</button> 
+
+    <button class="next" onclick="nextSlide()">❯</button> 
 
   </div> 
 
  
 
-  <!-- Buttons --> 
+  <!-- Gallery Caption Section --> 
 
-   <div class ="container mt-3"> 
+  <div class="gallery-caption-container"> 
 
-  <div style="text-align: center; padding-top: 8px;"> 
+    <h3 id="slide-title" class="gallery-title"></h3> 
 
-    <!-- Uses Bootstrap for buttons?--> 
-
-    <button type="button" class="btn btn-secondary" onclick="prevSlide()">⟨ Prev</button> 
-
-    <button type="button" class="btn btn-secondary" onclick="nextSlide()">Next ⟩</button> 
-
-  </div> 
+    <p id="slide-info" class="gallery-info"></p> 
 
   </div> 
 
@@ -556,59 +687,175 @@ showSlide(currentIndex);
 
   <script> 
 
-    // ====== JavaScript Section FOR slideshow ====== 
+    // ====== JavaScript Section FOR gallery slideshow ====== 
 
-    // Potentional for adding audioplayers to the slideshow 
+    // Gallery items with mixed content (images and videos) 
 
-    // List of image paths 
+    const galleryItems = [ 
 
-    const images = [ 
+      { 
 
-      "KRockImages/KRockXdinary1.jpg", 
+        type: "image", 
 
-      "BrokenHeartImages/ConanGrey.jpg", 
+        src: "KRockImages/KRockXdinary1.jpg", 
 
-      "Slots/BrunoMarsGrenade.jpg", 
+        title: "K-Rock: Xdinary Heroes", 
 
-      "KPopImages/KPopItzy.jpg", 
+        info: "A thriving K-rock band with powerful vocals and energetic performances." 
 
-      "KPopImages/KPopCosmicRedVelvet.jpg" 
+      }, 
 
+      { 
+
+        type: "image", 
+
+        src: "BrokenHeartImages/ConanGrey.jpg", 
+
+        title: "Broken Heart Ballad", 
+
+        info: "Conan Grey's emotional album artwork capturing heartfelt melodies." 
+
+      }, 
+
+      { 
+
+        type: "image", 
+
+        src: "Slots/BrunoMarsGrenade.jpg", 
+
+        title: "Bruno Mars - Grenade", 
+
+        info: "An iconic album cover representing modern pop music excellence." 
+
+      }, 
+
+      { 
+
+        type: "image", 
+
+        src: "KPopImages/KPopItzy.jpg", 
+
+        title: "K-Pop: ITZY", 
+
+        info: "ITZY brings confident energy and catchy K-pop hits to the world stage." 
+
+      }, 
+
+      { 
+
+        type: "image", 
+
+        src: "KPopImages/KPopCosmicRedVelvet.jpg", 
+
+        title: "Red Velvet - Cosmic", 
+
+        info: "A visually stunning K-pop album representing artistic excellence." 
+
+      } ,
+
+      {
+        type: "image", 
+
+        src: "FoodBlogs/RyujinRamen.jpeg", 
+
+        title: "Ryujin - FoodBlog", 
+
+        info: "A Sloppy Fatty Ramen hybrid created through Korean-Japanese fusion." 
+
+      }, 
     ]; 
 
  
 
-    // Track current image index 
+    // Track current gallery item index 
 
     let currentIndex = 0; 
 
  
 
-    // Get the <img> element 
+    // Get media elements 
 
-    const slide = document.getElementById("slide"); 
+    const slideImage = document.getElementById("slide-image"); 
+
+    const slideVideo = document.getElementById("slide-video"); 
+
+    const slideTitle = document.getElementById("slide-title"); 
+
+    const slideInfo = document.getElementById("slide-info"); 
 
  
 
-    // Show next image 
+    // Update slide display and content 
 
-    function nextSlide() { 
+    function updateSlide(index) { 
 
-      currentIndex++; 
+      const item = galleryItems[index]; 
 
-      if (currentIndex >= images.length) { 
+      
 
-        currentIndex = 0; // loop back to first 
+      // Stop any playing video 
+
+      if (slideVideo) { 
+
+        slideVideo.pause(); 
+
+        slideVideo.currentTime = 0; 
 
       } 
 
-      slide.src = images[currentIndex]; 
+      
+
+      // Show appropriate media type 
+
+      if (item.type === "image") { 
+
+        slideImage.src = item.src; 
+
+        slideImage.style.display = "block"; 
+
+        slideVideo.style.display = "none"; 
+
+      } else if (item.type === "video") { 
+
+        slideVideo.src = item.src; 
+
+        slideImage.style.display = "none"; 
+
+        slideVideo.style.display = "block"; 
+
+      } 
+
+      
+
+      // Update caption text 
+
+      slideTitle.textContent = item.title; 
+
+      slideInfo.textContent = item.info; 
 
     } 
 
  
 
-    // Show previous image 
+    // Show next item 
+
+    function nextSlide() { 
+
+      currentIndex++; 
+
+      if (currentIndex >= galleryItems.length) { 
+
+        currentIndex = 0; 
+
+      } 
+
+      updateSlide(currentIndex); 
+
+    } 
+
+ 
+
+    // Show previous item 
 
     function prevSlide() { 
 
@@ -616,13 +863,21 @@ showSlide(currentIndex);
 
       if (currentIndex < 0) { 
 
-        currentIndex = images.length - 1; // go to last 
+        currentIndex = galleryItems.length - 1; 
 
       } 
 
-      slide.src = images[currentIndex]; 
+      updateSlide(currentIndex); 
 
     } 
+
+ 
+
+    // Initialize with first slide 
+
+    updateSlide(currentIndex); 
+
+ 
 
   </script> 
 

@@ -18,7 +18,15 @@
     <link rel="stylesheet" href="CSS/style.css" />
 
     <title>Memory Match Game</title>
-
+</style>
+  <style> @font-face {
+    font-family: 'Nabla'; /*Golden Font */
+    src: url(Fonts/Nabla.ttf);
+  }
+  @font-face {
+    font-family: 'Hinge'; /*Golden Font */
+    src: url(Fonts/Hinge.ttf);
+  }</style>
     <style>
       h1 {
         margin-bottom: 10px;
@@ -134,39 +142,28 @@
           Main Page
         </a>
 
-        <!-- CENTERED GENRE BUTTONS -->
+        <!-- CENTERED GENRE BUTTONS --> 
 
-        <!-- mx-auto centers this whole group -->
+        <!-- mx-auto centers this whole group --> 
 
-        <div class="mx-auto">
-          <div class="navbar-nav">
-            <button
-              class="nav-link btn btn-link btn-outline-secondary text-white MusicPointer"
-              onclick="openGenre(event, 'KRock')"
-            >
-              K-Rock
-            </button>
+        <div class="mx-auto"> 
 
-            <button
-              class="nav-link btn btn-link btn-outline-secondary text-white MusicPointer"
-              onclick="openGenre(event, 'HappyAlt')"
-            >
-              HappyAlt
-            </button>
+          <div class="navbar-nav"> 
 
-            <button
-              class="nav-link btn btn-link btn-outline-secondary text-white MusicPointer"
-              onclick="openGenre(event, 'BrokenHeart')"
-            >
-              BrokenHeart
-            </button>
+ 
 
-            <button
-              class="nav-link btn btn-link btn-outline-secondary text-white MusicPointer"
-              onclick="openGenre(event, 'KPop')"
-            >
-              KPop
-            </button>
+            <a class ="btn btn-outline-light MusicPointer" href="Foodie.html"
+                style="font-family: Nabla; font-size: 20px;"
+                >
+              Food
+            </a>
+
+              <a class ="btn btn-outline-light MusicPointer" href="Travel.html"
+
+                style="font-family: Nabla; font-size: 20px;">
+              Abroad
+            </a>
+
           </div>
         </div>
 
@@ -369,8 +366,8 @@
 
   // ================= IMAGE POOL =================
   const pool = [
-    "images/img1.jpg",
-    "images/img2.jpg",
+    "FoodBlogs/RyujinRamen.jpeg",
+    "FoodBlogs/Kbbq1.jpeg",
     "images/img3.jpg",
     "images/img4.jpg",
     "images/img5.jpg",
@@ -511,4 +508,52 @@
   createBoard();
 </script>
   </body>
+  
+      <script>
+        /* THEME TOGGLER SCRIPT */
+      document.addEventListener("DOMContentLoaded", function () {
+        const html = document.documentElement;
+        const themeButtons = document.querySelectorAll("[data-bs-theme-value]");
+        const themeToggleButton = document.getElementById("bd-theme");
+        const themeNames = {
+          light: "Light",
+          dark: "Dark",
+          auto: "Auto",
+          ocean: "Ocean",
+          forest: "Forest",
+          cyber: "Cyber",
+          midnight: "Midnight",
+          sunset: "Sunset",
+          pastel: "Pastel",
+          og: "OG",
+        };
+
+        function setTheme(theme) {
+          if (theme === "auto") {
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            html.setAttribute("data-bs-theme", prefersDark ? "dark" : "light");
+          } else {
+            html.setAttribute("data-bs-theme", theme);
+          }
+
+          localStorage.setItem("theme", theme);
+          updateButtonText(theme);
+        }
+
+        function updateButtonText(theme) {
+          if (!themeToggleButton) return;
+          themeToggleButton.textContent = "Theme: " + (themeNames[theme] || theme);
+        }
+
+        const savedTheme = localStorage.getItem("theme") || "light";
+        setTheme(savedTheme);
+
+        themeButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const theme = button.getAttribute("data-bs-theme-value");
+            setTheme(theme);
+          });
+        });
+      });
+    </script>
 </html>
