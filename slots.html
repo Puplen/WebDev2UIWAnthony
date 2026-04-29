@@ -169,6 +169,30 @@
             <div style="font-size: 12px; color: #555">
               Click <strong>Spin</strong> to play
             </div>
+            <div class="nav-item dropdown mt-2">
+              <button
+                class="btn btn-outline-dark dropdown-toggle MusicPointer"
+                id="bd-theme"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                Theme
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme">
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="light">☀️ Light</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="dark">🌙 Dark</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="auto">🖥️ Auto</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="og">🟫 OG</button></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="ocean">🌊 Ocean</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="forest">🌲 Forest</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="cyber">🤖 Cyber</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="midnight">🌙 Midnight</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="sunset">🌅 Sunset</button></li>
+                <li><button type="button" class="dropdown-item" data-bs-theme-value="pastel">🎨 Pastel</button></li>
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -216,6 +240,52 @@
       <source src="Slots/JustinTimberlakeMirrors.mp3 " type="audio/mpeg" />
     </audio>
     <script src="JavaScript/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const html = document.documentElement;
+        const themeButtons = document.querySelectorAll("[data-bs-theme-value]");
+        const themeToggleButton = document.getElementById("bd-theme");
+        const themeNames = {
+          light: "Light",
+          dark: "Dark",
+          auto: "Auto",
+          ocean: "Ocean",
+          forest: "Forest",
+          cyber: "Cyber",
+          midnight: "Midnight",
+          sunset: "Sunset",
+          pastel: "Pastel",
+          og: "OG",
+        };
+
+        function setTheme(theme) {
+          if (theme === "auto") {
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            html.setAttribute("data-bs-theme", prefersDark ? "dark" : "light");
+          } else {
+            html.setAttribute("data-bs-theme", theme);
+          }
+
+          localStorage.setItem("theme", theme);
+          updateButtonText(theme);
+        }
+
+        function updateButtonText(theme) {
+          if (!themeToggleButton) return;
+          themeToggleButton.textContent = "Theme: " + (themeNames[theme] || theme);
+        }
+
+        const savedTheme = localStorage.getItem("theme") || "light";
+        setTheme(savedTheme);
+
+        themeButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const theme = button.getAttribute("data-bs-theme-value");
+            setTheme(theme);
+          });
+        });
+      });
+    </script>
 
     <script>
       /* Corrected slot machine script with fix for falsy index bug */

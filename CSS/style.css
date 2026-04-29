@@ -143,19 +143,37 @@
   --bs-border-color: rgba(0, 0, 0, 0.1);
 }
 
-body {
-  body {
-    background-color: var(--bs-body-bg);
-    color: var(--bs-body-color);
+/* 🟫 OG THEME */
+[data-bs-theme="og"] {
+  --bs-body-bg: #f1e0c7;
+  --bs-body-bg-rgb: 241, 224, 199;
 
-    background-image: url(../UniversalAssets/ConcertBackground1.png);
-    background-size: cover;
+  --bs-body-color: #222222;
+  --bs-body-color-rgb: 34, 34, 34;
 
-    font-family: "Gajraj", sans-serif;
-    padding-top: 60px;
-  }
-  /*backdrop-filter: blur(2px); (WORKS BUT SLOWS DOWN SCROLLING SPEEDS + JITTERS? */
+  --bs-primary: #7b3fa3;
+  --bs-secondary: #5a2b75;
+  --bs-success: #22c55e;
+  --bs-warning: #facc15;
+  --bs-danger: #ef4444;
+
+  --bs-link-color: #7b3fa3;
+  --bs-link-hover-color: #9d5cc4;
+
+  --bs-border-color: rgba(123, 63, 163, 0.12);
 }
+
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+
+  background-image: url(../UniversalAssets/ConcertBackground1.png);
+  background-size: cover;
+
+  font-family: "Gajraj", sans-serif;
+  padding-top: 60px;
+}
+/*backdrop-filter: blur(2px); (WORKS BUT SLOWS DOWN SCROLLING SPEEDS + JITTERS? */
 
 /*commonly used FRAMING Border around my website(for uniformity)*/
 /*.frames { PRE-BOOTSTRAP Frame

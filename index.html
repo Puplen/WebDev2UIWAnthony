@@ -222,7 +222,7 @@ showSlide(currentIndex);
 
  
 
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top"> 
+    <nav class="navbar navbar-expand-lg NavbarCustomColor navbar-dark fixed-top"> 
 
       <div class="container d-flex justify-content-between"> 
 
@@ -257,7 +257,7 @@ showSlide(currentIndex);
             </button> 
 
  
-
+<!--
             <button class="nav-link btn btn-link btn-outline-secondary MusicPointer" 
 
               onclick="openGenre(event, 'HappyAlt')"> 
@@ -285,7 +285,7 @@ showSlide(currentIndex);
               KPop 
 
             </button> 
-
+--->
  
 
           </div> 
@@ -512,7 +512,7 @@ showSlide(currentIndex);
 
         <img src="UniversalAssets/AntLogo.png" alt="none" height="60"style="padding: 5px;" /> 
 
-        Ant With a Blog
+        Ant Goes Abroad
 
         <img src="UniversalAssets/AntClipArt.png" alt="none" height="55" style="padding: 5px;" /> 
 
@@ -764,53 +764,55 @@ showSlide(currentIndex);
  
     <!--  Reference Script --> <!-- Didn't work if I placed it in the head tag so trying it here.-->
     <script src="JavaScript/Music.js"></script>
-    <!-- BootStrap Script for Themes-->
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const html = document.documentElement;
+        const themeButtons = document.querySelectorAll("[data-bs-theme-value]");
+        const themeToggleButton = document.getElementById("bd-theme");
+        const themeNames = {
+          light: "Light",
+          dark: "Dark",
+          auto: "Auto",
+          ocean: "Ocean",
+          forest: "Forest",
+          cyber: "Cyber",
+          midnight: "Midnight",
+          sunset: "Sunset",
+          pastel: "Pastel",
+          og: "OG",
+        };
 
-  const html = document.documentElement;
-  const themeButtons = document.querySelectorAll("[data-bs-theme-value]");
-  const themeToggleButton = document.getElementById("bd-theme");
+        function setTheme(theme) {
+          if (theme === "auto") {
+            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            html.setAttribute("data-bs-theme", prefersDark ? "dark" : "light");
+          } else {
+            html.setAttribute("data-bs-theme", theme);
+          }
 
-  // Apply theme
-  function setTheme(theme) {
-    if (theme === "auto") {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      html.setAttribute("data-bs-theme", prefersDark ? "dark" : "light");
-    } else {
-      html.setAttribute("data-bs-theme", theme);
-    }
+          localStorage.setItem("theme", theme);
+          updateButtonText(theme);
+        }
 
-    localStorage.setItem("theme", theme);
-    updateButtonText(theme);
-  }
+        function updateButtonText(theme) {
+          if (!themeToggleButton) return;
+          themeToggleButton.textContent = "Theme: " + (themeNames[theme] || theme);
+        }
 
-  // Update dropdown button label
-  function updateButtonText(theme) {
-    if (!themeToggleButton) return;
-    themeToggleButton.textContent = "Theme: " + theme.charAt(0).toUpperCase() + theme.slice(1);
-  }
+        const savedTheme = localStorage.getItem("theme") || "light";
+        setTheme(savedTheme);
 
-  // Load saved theme
-  const savedTheme = localStorage.getItem("theme") || "light";
-  setTheme(savedTheme);
-
-  // Button click listeners
-  themeButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      const theme = button.getAttribute("data-bs-theme-value");
-      setTheme(theme);
-    });
-  });
-
-});
-</script>
-
-
-</script>
+        themeButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const theme = button.getAttribute("data-bs-theme-value");
+            setTheme(theme);
+          });
+        });
+      });
+    </script>
   </body> 
 
-</html> 
+</html>
 
  
 
