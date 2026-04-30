@@ -530,7 +530,7 @@
 
       // hover sound
       card.addEventListener("mouseenter", () => {
-        HoverSound.volume = 0.5;
+        HoverSound.volume = 0.8;
         HoverSound.currentTime = 0;
         HoverSound.play();
       });
@@ -576,7 +576,7 @@
       statusText.textContent = `Match! 🔥 Streak: ${streak} | Matches: ${matches}/15`;
 
       // play match sound
-      matchSound.volume = 0.3;
+      matchSound.volume = 0.5;
       matchSound.currentTime = 0;
       matchSound.play();
 
@@ -600,7 +600,7 @@
         secondCard.classList.remove("flipped");
 
         // play error sound quieter and faster
-        wrongSound.volume = 0.1;
+        wrongSound.volume = 0.3;
         wrongSound.playbackRate = 3;
         wrongSound.currentTime = 0;
         wrongSound.play();

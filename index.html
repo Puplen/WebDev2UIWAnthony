@@ -133,24 +133,13 @@ img{
     } 
 
  
-
-    .slide-image { 
-
-      width: 500px; 
-
-      max-height: 500px; 
-
-      min-height: auto; 
-
-      border-radius: 12px; 
-
-      display: block; 
-
-      margin: auto; 
-
-      box-shadow: 0 0 10px rgba(255,255,255,0.3); 
-
-    } 
+.slide-image {
+  width: 100%;
+  max-width: 500px;
+  height: 500px;
+  object-fit: contain;  /* shows full image */
+  background: black;    /* fills empty space */
+}
 
  
 
@@ -546,24 +535,13 @@ img{
 
         src: "TravelBlogs/Club.mp4", 
 
-        title: "K-Pop: ITZY", 
+        title: "We go to the CLERB", 
 
-        info: "ITZY brings confident energy and catchy K-pop hits to the world stage." 
+        info: "Being under 21 sucks in the US but it's not like that in South Korea. ;)" 
 
       }, 
 
-      { 
-
-        type: "video", 
-
-        src: "TravelBlogs/CherryBlossomInCar.mp4", 
-
-        title: "Red Velvet - Cosmic", 
-
-        info: "A visually stunning K-pop album representing artistic excellence." 
-
-      } ,
-
+      
       {
         type: "image", 
 
