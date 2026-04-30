@@ -33,10 +33,11 @@
       }
 
       #gameBoard {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 12px;
-  justify-content: center;   /* centers grid */
+         perspective: 1000px;
+          display: grid;
+          grid-template-columns: repeat(10, 1fr);
+          gap: 12px;
+          justify-content: center;   /* centers grid */
 }
 
 /* optional: make stats look cleaner */
@@ -53,16 +54,59 @@
   cursor: pointer;
 }
 
+.card {
+  position: relative;
+  width: 100px;
+  height: 130px;
+  cursor: pointer;
+}
+
+/* REMOVE card-inner transform logic */
 .card-inner {
   width: 100%;
   height: 100%;
   position: relative;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
 }
 
-.card.flipped .card-inner {
-  transform: rotateY(180deg);
+/* FRONT + BACK */
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* FRONT */
+.card-front {
+  background: #444;
+}
+
+/* BACK (image side) */
+.card-back {
+  transform: rotateY(180deg) rotateZ(50deg);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* IMAGE */
+.card-back img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* 🔥 FLIP EFFECT */
+.card.flipped .card-front {
+  transform: rotateY(180deg) rotateZ(50deg);
+}
+
+.card.flipped .card-back {
+  transform: rotateY(0) rotateZ(0);
 }
 
 .card-face {
@@ -135,6 +179,35 @@
     </style>
   </head>
 
+    <div class="modal fade" id="instructionsModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">How to Play 🧠</h5>
+      </div>
+
+      <div class="modal-body">
+        <ul>
+          <li>Click two cards to  match</li>
+          <li>Matched cards stay revealed</li>
+          <li>Wrong matches reset your streak</li>
+          <li>Score increases with streaks 🔥</li>
+          <li>Score decreases over time ⏱️</li>
+          <li>Score also decreases with wrong matches ❌</li>
+          <li>Match all cards to win!</li>
+        </ul>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-bs-dismiss="modal">
+          Start Game
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
   <body>
     <nav class="navbar navbar-expand-lg NavbarCustomColor navbar-dark fixed-top">
       <div class="container d-flex justify-content-between">
@@ -330,36 +403,41 @@
 
 </div>
 <script>
+  // grab all the important elements from the page
   const gameBoard = document.getElementById("gameBoard");
   const statusText = document.getElementById("status");
   const timerText = document.getElementById("timer");
   const scoreBoard = document.getElementById("scoreBoard");
 
-  const flipSound = new Audio("sounds/flip.mp3");
-  const matchSound = new Audio("sounds/match.mp3");
-  const wrongSound = new Audio("sounds/wrong.mp3");
+  // sound effects
+  const HoverSound = new Audio("GameSounds/click_002.mp3"); // hover noise
+  const matchSound = new Audio("GameSounds/Ding.mp3");      // when you get a match
+  const wrongSound = new Audio("GameSounds/Error.mp3");     // when you mess up
 
+  // game state stuff (tracks what's happening)
   let firstCard = null;
   let secondCard = null;
-  let lockBoard = false;
+  let lockBoard = false; // prevents spam clicking
   let matches = 0;
   let elapsedSeconds = 0;
   let timerInterval = null;
 
-  // SCORE SYSTEM
+  // score system variables
   let currentScore = 0;
   let streak = 0;
 
+  // converts seconds into mm:ss format
   function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
 
+  // updates both timer and score
   function updateTimerAndScore() {
     timerText.textContent = `Time: ${formatTime(elapsedSeconds)}`;
 
-    // subtract 1 point every 5 seconds
+    // slowly drains score every 5 seconds
     if (elapsedSeconds > 0 && elapsedSeconds % 5 === 0) {
       currentScore = Math.max(0, currentScore - 1);
     }
@@ -367,8 +445,9 @@
     scoreBoard.textContent = `Score: ${currentScore}`;
   }
 
+  // starts the timer
   function startTimer() {
-    stopTimer();
+    stopTimer(); // make sure no duplicate timers
     elapsedSeconds = 0;
     updateTimerAndScore();
 
@@ -378,6 +457,7 @@
     }, 1000);
   }
 
+  // stops the timer
   function stopTimer() {
     if (timerInterval) {
       clearInterval(timerInterval);
@@ -385,25 +465,26 @@
     }
   }
 
-  // ================= IMAGE POOL =================
+  // list of all possible images
   const pool = [
-    "FoodBlogs/RyujinRamen.jpeg",
+    "FoodBlogs/Airportcomfort.jpeg",
+    "FoodBlogs/Jejubbq.JPEG",
+    "FoodBlogs/Jejusushi.JPEG",
     "FoodBlogs/Kbbq1.jpeg",
-    "images/img3.jpg",
-    "images/img4.jpg",
-    "images/img5.jpg",
-    "images/img6.jpg",
-    "images/img7.jpg",
-    "images/img8.jpg",
-    "images/img9.jpg",
-    "images/img10.jpg",
-    "images/img11.jpg",
-    "images/img12.jpg",
-    "images/img13.jpg",
-    "images/img14.jpg",
-    "images/img15.jpg"
+    "FoodBlogs/Kbbq2.JPEG",
+    "FoodBlogs/RamenFeelCollab.JPEG",
+    "FoodBlogs/RyuJinRamen.jpeg",
+    "FoodBlogs/Wingstop.jpeg",
+    "TravelBlogs/AntFishes.JPEG",
+    "TravelBlogs/IceCreamBDay.JPEG",
+    "TravelBlogs/JejuShrine.JPEG",
+    "TravelBlogs/JejuWaterFall.JPEG",
+    "TravelBlogs/Orange.JPEG",
+    "TravelBlogs/Skyline.JPEG",
+    "TravelBlogs/PokemonCards.JPEG"
   ];
 
+  // randomizes array order
   function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -412,8 +493,9 @@
     return array;
   }
 
+  // builds the game board
   function createBoard() {
-    gameBoard.innerHTML = "";
+    gameBoard.innerHTML = ""; // clear old board
     matches = 0;
     streak = 0;
     currentScore = 0;
@@ -423,6 +505,7 @@
 
     startTimer();
 
+    // pick 15 random images and duplicate them for pairs
     let chosenImages = shuffle([...pool]).slice(0, 15);
     let cardValues = shuffle([...chosenImages, ...chosenImages]);
 
@@ -432,6 +515,7 @@
 
       card.dataset.value = value;
 
+      // card structure
       card.innerHTML = `
       <div class="card-inner">
         <div class="card-face card-front"></div>
@@ -441,11 +525,21 @@
       </div>
       `;
 
+      // click flips the card
       card.addEventListener("click", () => flipCard(card));
+
+      // hover sound
+      card.addEventListener("mouseenter", () => {
+        HoverSound.volume = 0.5;
+        HoverSound.currentTime = 0;
+        HoverSound.play();
+      });
+
       gameBoard.appendChild(card);
     });
   }
 
+  // handles flipping logic
   function flipCard(card) {
     if (lockBoard) return;
     if (card.classList.contains("flipped")) return;
@@ -462,12 +556,14 @@
     checkMatch();
   }
 
+  // checks if two cards match
   function checkMatch() {
     lockBoard = true;
 
     if (firstCard.dataset.value === secondCard.dataset.value) {
-        firstCard.classList.add("matched");
-        secondCard.classList.add("matched");
+      // match case
+      firstCard.classList.add("matched");
+      secondCard.classList.add("matched");
 
       matches++;
       streak++;
@@ -478,17 +574,22 @@
       currentScore += basePoints + bonus;
 
       statusText.textContent = `Match! 🔥 Streak: ${streak} | Matches: ${matches}/15`;
+
+      // play match sound
+      matchSound.volume = 0.3;
       matchSound.currentTime = 0;
       matchSound.play();
+
       resetTurn();
 
+      // win condition
       if (matches === 15) {
         stopTimer();
         statusText.textContent = `🎉 YOU WON! Final Score: ${currentScore}`;
       }
 
     } else {
-      // ❌ WRONG MATCH
+      // wrong match case
       streak = 0;
       currentScore = Math.max(0, currentScore - 5);
 
@@ -498,17 +599,12 @@
         firstCard.classList.remove("flipped");
         secondCard.classList.remove("flipped");
 
-        /* HIDE IMAGE
-        firstCard.innerHTML = "";
-        secondCard.innerHTML = "";
-        */
-        //Flipping the card back over hides the image, so no need to clear innerHTML
-        firstCard.classList.remove("flipped");
-        secondCard.classList.remove("flipped");
-
-        //Incorrect Match Sound
+        // play error sound quieter and faster
+        wrongSound.volume = 0.1;
+        wrongSound.playbackRate = 3;
         wrongSound.currentTime = 0;
         wrongSound.play();
+
         resetTurn();
       }, 900);
     }
@@ -516,16 +612,19 @@
     scoreBoard.textContent = `Score: ${currentScore}`;
   }
 
+  // resets selection
   function resetTurn() {
     firstCard = null;
     secondCard = null;
     lockBoard = false;
   }
 
+  // restart button
   function restartGame() {
     createBoard();
   }
 
+  // start game on load
   createBoard();
 </script>
   </body>
@@ -575,6 +674,11 @@
             setTheme(theme);
           });
         });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const modal = new bootstrap.Modal(document.getElementById("instructionsModal"));
+        modal.show();
       });
     </script>
 </html>

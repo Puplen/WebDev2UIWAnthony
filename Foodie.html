@@ -51,6 +51,22 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+/*
+.modal-dialog {
+  max-width: 800px;
+}
+
+#modalMedia {
+  height: 400px;
+  overflow: hidden;
+}
+*/
+#modalMedia img,
+#modalMedia video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
   </style>
   <style> @font-face {
@@ -117,65 +133,95 @@
 
     <div class="frames"  style="max-width: 1100px; margin: auto">
     <h1>    I Try, I Eat, I Rate</h1>
-<!--  centers all the K-Pop -->
+<!--  centers all the Pictures/Media/videos -->
 <div style="max-width: 900px; margin: auto">
   <div class="row">
     <!-- Image Grid that hopefully turns to iframe of videos -->
     <!--First column -->
     <div class="column">
+      <img 
+        src="FoodBlogs/Kbbq1.jpeg"
+        class="media-item video-thumb"
+        alt="KBBQ Night"
+        data-type="image"
+        data-full="FoodBlogs/Kbbq1.jpeg"
+        data-title="KBBQ Night"
+        data-caption="All you can eat & way cheaper compared to the US <br><br> 9/10 ⭐"
+        style="width:100%; border-radius:10px;"
+      >
+      <img 
+        src="FoodBlogs/Airportcomfort.jpeg"
+        class="media-item video-thumb"
+        alt="Airport Comfort Food"
+        data-type="image"
+        data-full="FoodBlogs/Airportcomfort.jpeg"
+        data-title="Airport Comfort Food"
+        data-caption="Food in Gimpo Airport. Kind of bland honestly but cheap and good if you're tired <br><br> 6/10 ⭐"
+        style="width:100%; border-radius:10px;"
+      >
 
- 
-      <img src="KPopImages/KPopCosmicRedVelvet.jpg"
-           alt="Red Velvet - Cosmic"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/gdZLi9oWNZg" />
-
-      <img src="KPopImages/KPopSeventeen.jpg"
-           alt="Seventeen - Super"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/U0x9HtYgVqA" />
-
-      <img src="KPopImages/KPopItzy.jpg"
-           alt="Itzy - Wannabe"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/fE2h3lGlOsk" />
+         <img 
+        src="FoodBlogs/Wingstop.jpeg"
+        class="media-item video-thumb"
+        alt="Wingstop in Korea"
+        data-type="image"
+        data-full="FoodBlogs/Wingstop.jpeg"
+        data-title="Wingstop in Korea"
+        data-caption="Delicious chicken wings at Wingstop in Korea <br> I wouldn't say that it's better than wingstop in the U.S but it's definitely different <br><br> 8/10 ⭐"
+        style="width:100%; border-radius:10px;"
+      >
     </div>
 
     <!-- Second column -->
     <div class="column">
-      <img src="KPopImages/KPopSeventeen.jpg"
-           alt="Seventeen - Super"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/U0x9HtYgVqA" />
-
-      <img src="KPopImages/KPopItzy.jpg"
-           alt="Itzy - Wannabe"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/fE2h3lGlOsk" />
-
-      <video
-        class="media-item"
-        data-type="video-file"
-        data-src="videos/myvideo.mp4"
-        muted
-        preload="metadata"
+    <img 
+        src="FoodBlogs/Jejubbq.JPEG"
+        class="media-item video-thumb"
+        alt="Jeju Island Pork BBQ"
+        data-type="image"
+        data-full="FoodBlogs/Jejubbq.JPEG"
+        data-title="Jeju Island Pork BBQ"
+        data-caption="Very Unique Experience, Not something a usual tourist can do as it was very well hidden and not very Foreigner Friendly due to lack of english. Good thing we had a native korean friend to guide us! <br>It was even cooler because it was not a traditional grill, but it was a charcoal grill so it gave the pork a very nice texture & flavor <br><br> 9/10 ⭐"
         style="width:100%; border-radius:10px;"
-        >
-        <source src="videos/myvideo.mp4" type="video/mp4">
-        </video>
+      >
+
+       <img 
+        src="FoodBlogs/RamenFeelCollab.JPEG"
+        class="media-item video-thumb"
+        alt="Ramen Feel Collab"
+        data-type="image"
+        data-full="FoodBlogs/RamenFeelCollab.JPEG"
+        data-title="Ramen Feel Collab"
+        data-caption="Delicious ramen at the collaboration event. Another event that WAS AMAZING. The Ramen was cooked and prepared by Daisuke Watanabe, a legendary ramen chef! His resturant in Japan, RamenFeel is normally about a 3 month wait or reservation. If it wasn't for this suprise collab in Seoul I would have never been able to taste such a supreme ramen. Cooked to Prefection, right amount of soy sauce & fatty oil. Amazing <br><br> 9/10 ⭐"
+        style="width:100%; border-radius:10px;"
+      >
+
+ 
     </div>
 
     <!-- Third column -->
     <div class="column">
-      <img src="KPopImages/KPopCosmicRedVelvet.jpg"
-           alt="Red Velvet - Cosmic"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/gdZLi9oWNZg" />
+      <img 
+        src="FoodBlogs/Jejusushi.JPEG"
+        class="media-item video-thumb"
+        alt="Jeju Sushi"
+        data-type="image"
+        data-full="FoodBlogs/Jejusushi.JPEG"
+        data-title="Jeju Sushi"
+        data-caption=" This was eaten on Jeju Island, A tropical island just south of South Korea. VERY Fresh and delicious sushi! <br><br> 9/10 ⭐"
+        style="width:100%; border-radius:10px;"
+      >
 
-      <img src="KPopImages/KpopAteez.jpg"
-           alt="ATEEZ - Bouncy"
-           class="video-thumb"
-           data-video="https://www.youtube.com/embed/JOF2ZTqvzwY" />
+        <img 
+        src="FoodBlogs/RyuJinRamen.jpeg"
+        class="media-item video-thumb"
+        alt="RyuJin Ramen"
+        data-type="image"
+        data-full="FoodBlogs/RyuJinRamen.jpeg"
+        data-title="RyuJin Ramen"
+        data-caption=" A very Unique ramen experience... Very Sloppy & Salty and topped to the brim with beansprouts. Very Filling but way too salty. Good experience at least once but not something I can do regularly <br><br> 7/10 ⭐"
+        style="width:100%; border-radius:10px;"
+      >
     </div>
 
   </div> <!-- End of row -->
@@ -186,25 +232,9 @@
       </div>
     </div>
 
-    <script>   
-   // Turns IMGS into iframes of videos
-  document.querySelectorAll('.video-thumb').forEach(img => {
-  img.addEventListener('click', function() {
-    const videoUrl = this.getAttribute('data-video');
-    const iframe = document.createElement('iframe');
-    iframe.src = videoUrl + "?autoplay=1";
-    iframe.width = "100%";
-    iframe.height = "315";
-    iframe.frameBorder = "0";
-    iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.allowFullscreen = true;
-
-    this.parentNode.replaceChild(iframe, this);
-  });
-});
-</script>
     <script>
+
+      
       document.addEventListener("DOMContentLoaded", function () {
         const html = document.documentElement;
         const themeButtons = document.querySelectorAll("[data-bs-theme-value]");
@@ -251,41 +281,47 @@
       });
 
 
-    // Turns IMGS into iframes of videos
-      document.addEventListener("DOMContentLoaded", () => {
+    // Using Modals for both images and videos to save space and make it look cleaner
+document.addEventListener("DOMContentLoaded", () => {
   const modal = new bootstrap.Modal(document.getElementById("mediaModal"));
-  const modalContent = document.getElementById("modalContent");
+  const modalMedia = document.getElementById("modalMedia");
+  const modalText = document.getElementById("modalText");
+  const modalElement = document.getElementById("mediaModal");
 
+    modalElement.addEventListener("hidden.bs.modal", () => {
+      modalMedia.innerHTML = ""; // 💥 completely removes the video
+      modalText.innerHTML = "";});
   document.querySelectorAll(".media-item").forEach(item => {
-    const type = item.dataset.type;
-
-    // 🎥 AUTO-SET VIDEO THUMBNAIL
-    if (type === "video") {
-      const id = item.dataset.videoId;
-      item.src = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
-    }
-
     item.addEventListener("click", () => {
-      modalContent.innerHTML = "";
+      modalMedia.innerHTML = "";
 
-      if (type === "video-file") {
-  const src = item.dataset.src;
+      const type = item.dataset.type;
 
-  modalContent.innerHTML = `
-    <video controls style="width:100%; border-radius:10px;">
-      <source src="${src}" type="video/mp4">
-      Your browser does not support video.
-    </video>
-  `;
-}
+      // 🎥 VIDEO FILE
+      if (type === "video") {
+        const src = item.dataset.src;
 
+        modalMedia.innerHTML = `
+          <video controls autoplay style="width:100%; height:100%;">
+            <source src="${src}" type="video/mp4">
+          </video>
+        `;
+      }
+
+      // 🖼️ IMAGE
       if (type === "image") {
         const src = item.dataset.full;
 
-        modalContent.innerHTML = `
-          <img src="${src}" style="width:100%; border-radius:10px;">
+        modalMedia.innerHTML = `
+          <img src="${src}" style="width:100%; height:100%;">
         `;
       }
+
+      // ✍️ TEXT SIDE
+      modalText.innerHTML = `
+        <h4>${item.dataset.title || "Title"}</h4>
+        <p>${item.dataset.caption || "No description."}</p>
+      `;
 
       modal.show();
     });
@@ -318,11 +354,25 @@
     </div>
     <!-- MEDIA MODAL -->
     <div class="modal fade" id="mediaModal">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-        <div class="modal-body text-center" id="modalContent"></div>
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-body p-0">
+        <div class="row g-0">
+
+          <!-- LEFT: MEDIA -->
+          <div class="col-md-6" id="modalMedia"></div>
+
+          <!-- RIGHT: TEXT -->
+          <div class="col-md-6 d-flex align-items-center p-3">
+            <div id="modalText"></div>
+          </div>
+
         </div>
+      </div>
+
     </div>
-    </div>
+  </div>
+</div>
   </body>
 </html>
